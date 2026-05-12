@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SRHC – Shri Ramdev Healthcare Centre</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+
+/* ── TOKENS ─────────────────────────────────────────── */
+:root{
+  --ink:   #08111E;
+  --navy:  #0A1F3A;
+  --blue:  #0070C9;
+  --cyan:  #00B4D8;
+  --teal:  #0CBF94;
+  --amber: #F5A623;
+  --rose:  #FF4F6D;
+  --slate: #64748B;
+  --cloud: #F0F6FF;
+  --white: #FFFFFF;
+  --r-sm:  10px;
+  --r-md:  18px;
+  --r-lg:  28px;
+  --r-xl:  40px;
+  --sh-sm: 0 2px 12px rgba(0,112,201,.08);
+  --sh-md: 0 8px 36px rgba(0,112,201,.13);
+  --sh-lg: 0 20px 64px rgba(8,17,30,.16);
+  --dur:   .55s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'DM Serif Display',serif;line-height:1.18}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ── REUSABLE ────────────────────────────────────────── */
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(0,180,216,.1);color:var(--cyan);border:1px solid rgba(0,180,216,.25);border-radius:50px;padding:5px 14px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.chip.green{background:rgba(12,191,148,.1);color:var(--teal);border-color:rgba(12,191,148,.25)}
+.chip.amber{background:rgba(245,166,35,.1);color:var(--amber);border-color:rgba(245,166,35,.25)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:14px;display:block}
+.section-title{font-size:clamp(1.9rem,3vw,2.9rem)}
+.lede{font-size:1.05rem;color:var(--slate);line-height:1.75;max-width:540px}
+
+.btn-primary-med{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:50px;padding:14px 34px;font-weight:600;font-size:.95rem;letter-spacing:.01em;transition:.3s;box-shadow:0 6px 24px rgba(0,112,201,.35)}
+.btn-primary-med:hover{background:#0060b0;transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,112,201,.45);color:#fff}
+.btn-outline-med{display:inline-block;background:transparent;color:var(--navy);border:1.5px solid rgba(10,31,58,.2);border-radius:50px;padding:13px 32px;font-weight:600;font-size:.95rem;transition:.3s}
+.btn-outline-med:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,112,201,.04)}
+
+/* ── SCROLL REVEAL ───────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity var(--dur) ease,transform var(--dur) ease}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.on{opacity:1;transform:none}
+
+/* ── NAVBAR ──────────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:background .4s,padding .4s,box-shadow .4s}
+#nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);padding:12px 0;box-shadow:0 1px 0 rgba(8,17,30,.07)}
+.nav-logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}
+.nav-brand-name{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--navy);line-height:1}
+.nav-brand-sub{font-size:.62rem;color:var(--slate);letter-spacing:.07em;text-transform:uppercase}
+#nav:not(.scrolled) .nav-brand-name{color:#fff}
+#nav:not(.scrolled) .nav-brand-sub{color:rgba(255,255,255,.55)}
+.nav-link-item{font-size:.88rem;font-weight:500;color:var(--navy)!important;padding:7px 14px!important;border-radius:8px;transition:.25s}
+#nav:not(.scrolled) .nav-link-item{color:rgba(255,255,255,.85)!important}
+.nav-link-item:hover{background:rgba(0,112,201,.08);color:var(--blue)!important}
+#nav:not(.scrolled) .nav-link-item:hover{background:rgba(255,255,255,.12);color:#fff!important}
+.nav-book{background:var(--blue);color:#fff!important;border-radius:50px!important;padding:9px 22px!important;font-weight:600!important;font-size:.88rem!important;transition:.3s!important;box-shadow:0 4px 16px rgba(0,112,201,.35)}
+.nav-book:hover{background:#0060b0!important;box-shadow:0 6px 24px rgba(0,112,201,.5)!important}
+#nav:not(.scrolled) .nav-book{background:rgba(255,255,255,.15)!important;border:1.5px solid rgba(255,255,255,.3)!important;box-shadow:none!important}
+.navbar-toggler{border:none!important;box-shadow:none!important}
+.navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230A1F3A' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")}
+#nav:not(.scrolled) .navbar-toggler-icon{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e")}
+
+/* ── HERO ────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#06111F 0%,#091830 40%,#0A2040 70%,#0B2A50 100%);
+  display:flex;align-items:center;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,180,216,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,180,216,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+.hero-glow-1{width:600px;height:600px;background:rgba(0,112,201,.18);top:-100px;right:-100px}
+.hero-glow-2{width:400px;height:400px;background:rgba(0,180,216,.12);bottom:0;left:10%}
+.hero-glow-3{width:300px;height:300px;background:rgba(12,191,148,.08);top:40%;right:35%}
+
+.ecg-wrap{position:absolute;bottom:0;left:0;right:0;height:90px;opacity:.22;pointer-events:none;overflow:hidden}
+.ecg-path{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw-ecg 4s linear infinite}
+@keyframes draw-ecg{0%{stroke-dashoffset:2000}100%{stroke-dashoffset:-2000}}
+
+.hero-left{position:relative;z-index:2;padding-top:100px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,180,216,.12);border:1px solid rgba(0,180,216,.2);border-radius:50px;padding:6px 16px;color:var(--cyan);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px}
+.hero-eyebrow .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 1.5s infinite}
+
+.hero-title{font-size:clamp(2.6rem,5.5vw,4.4rem);color:#fff;line-height:1.1;margin-bottom:24px;letter-spacing:-.03em}
+.hero-title em{font-style:italic;color:var(--cyan)}
+.hero-title .amber-t{color:var(--amber)}
+
+.hero-body{color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.8;max-width:500px;margin-bottom:36px}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+.hero-wa-btn{display:inline-flex;align-items:center;gap:9px;background:rgba(37,211,102,.15);border:1.5px solid rgba(37,211,102,.35);border-radius:50px;color:#25D366;font-weight:600;font-size:.95rem;padding:13px 28px;transition:.3s}
+.hero-wa-btn:hover{background:rgba(37,211,102,.22);color:#25D366}
+
+.hero-stat-row{display:flex;flex-wrap:wrap;gap:28px;padding-top:32px;border-top:1px solid rgba(255,255,255,.08)}
+.hero-stat .n{font-family:'DM Serif Display',serif;font-size:2.1rem;color:var(--amber);line-height:1}
+.hero-stat .l{font-size:.75rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+.hero-right{position:relative;z-index:2;padding-top:100px}
+.hero-img-main{width:100%;height:560px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--sh-lg);border:2px solid rgba(255,255,255,.08)}
+
+.hero-badge-card{
+  position:absolute;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);
+  padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff;
+}
+.hbc-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.hbc-t{font-weight:600;font-size:.92rem;line-height:1}
+.hbc-s{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:3px}
+.hbc-1{bottom:40px;left:-24px;animation:floatA 4s ease-in-out infinite}
+.hbc-2{top:50px;right:-18px;animation:floatB 5s ease-in-out infinite}
+.hbc-3{top:50%;left:-30px;transform:translateY(-50%);animation:floatA 6s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ── TRUST STRIP ─────────────────────────────────────── */
+.trust-strip{background:var(--cloud);border-bottom:1px solid rgba(0,112,201,.06);padding:20px 0;overflow:hidden}
+.trust-inner{display:flex;align-items:center;gap:0;animation:ticker 28s linear infinite;white-space:nowrap}
+.trust-item{display:inline-flex;align-items:center;gap:10px;padding:0 40px;font-size:.84rem;font-weight:600;color:var(--slate)}
+.trust-item i{color:var(--blue);font-size:.8rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── INTRO CARDS ─────────────────────────────────────── */
+.intro-sec{padding:100px 0;background:#fff}
+.feat-card{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid rgba(0,112,201,.07);transition:.4s;height:100%;background:#fff}
+.feat-card:hover{transform:translateY(-10px);box-shadow:var(--sh-md)}
+.feat-card-img{width:100%;height:230px;object-fit:cover}
+.feat-card-body{padding:30px}
+.feat-tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:block}
+.feat-card-title{font-size:1.2rem;color:var(--navy);margin-bottom:10px}
+.feat-card-p{font-size:.87rem;color:var(--slate);line-height:1.65;margin-bottom:16px}
+.feat-link{font-size:.84rem;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:6px;transition:.25s}
+.feat-link .arrow{transition:transform .25s}
+.feat-card:hover .feat-link .arrow{transform:translateX(5px)}
+
+/* ── BENTO SPECIALTIES ───────────────────────────────── */
+.spec-sec{padding:100px 0;background:var(--cloud)}
+.bento-grid{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
+.bento-card{border-radius:var(--r-md);overflow:hidden;position:relative;background:#fff;box-shadow:var(--sh-sm);border:1px solid rgba(0,112,201,.07);transition:.4s}
+.bento-card:hover{transform:translateY(-6px);box-shadow:var(--sh-md)}
+.bento-card.wide{grid-column:span 2}
+.bento-card.tall{grid-row:span 2}
+.bento-inner{padding:32px 28px;height:100%;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.bento-img-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bento-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,17,30,.88) 0%,rgba(8,17,30,.12) 60%)}
+.bento-over{position:absolute;bottom:0;left:0;right:0;padding:26px;color:#fff}
+.bento-over-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:6px}
+.bento-over-desc{font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.6}
+.spec-icon{width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:18px}
+.bento-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--navy);margin-bottom:8px}
+.bento-desc{font-size:.84rem;color:var(--slate);line-height:1.65}
+.bento-pill{display:inline-block;background:rgba(0,112,201,.08);color:var(--blue);font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:50px;margin-top:12px}
+
+/* ── WHY CHOOSE ──────────────────────────────────────── */
+.why-sec{padding:100px 0;background:#fff}
+.why-card{border-radius:var(--r-md);padding:36px 30px;background:var(--cloud);border:1.5px solid transparent;transition:.35s;height:100%}
+.why-card:hover{border-color:var(--blue);background:#fff;box-shadow:var(--sh-md)}
+.why-num{font-family:'DM Serif Display',serif;font-size:3.5rem;color:rgba(0,112,201,.1);line-height:1;margin-bottom:8px}
+.why-icon{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:#fff;margin-bottom:18px}
+.why-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);margin-bottom:10px}
+.why-desc{font-size:.88rem;color:var(--slate);line-height:1.7}
+
+/* ── CHARGES ─────────────────────────────────────────── */
+.charges-sec{padding:100px 0;background:var(--navy);position:relative;overflow:hidden}
+.charges-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(0,180,216,.1),transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(12,191,148,.07),transparent 45%)}
+.charges-sec .section-label{color:rgba(255,255,255,.4)}
+.charges-sec .section-title{color:#fff}
+.price-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:24px 22px;transition:.35s;height:100%;backdrop-filter:blur(8px)}
+.price-card:hover{background:rgba(255,255,255,.09);border-color:rgba(0,180,216,.35);transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.price-icon{width:48px;height:48px;border-radius:12px;background:rgba(0,180,216,.15);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px}
+.price-name{font-size:.88rem;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:8px}
+.price-amount{font-family:'DM Serif Display',serif;font-size:1.6rem;color:#fff}
+.price-amount sup{font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;color:var(--cyan);vertical-align:super;margin-right:2px}
+.price-note{font-size:.73rem;color:rgba(255,255,255,.4);margin-top:5px}
+
+/* ── FAQ ─────────────────────────────────────────────── */
+.faq-sec{padding:100px 0;background:#fff}
+.faq-img{width:100%;height:520px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+.faq-card{background:var(--cloud);border-radius:var(--r-md);margin-bottom:10px;border:1.5px solid transparent;transition:.3s;overflow:hidden}
+.faq-card.open{border-color:rgba(0,112,201,.2);background:#fff;box-shadow:var(--sh-sm)}
+.faq-btn{width:100%;background:none;border:none;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;cursor:pointer}
+.faq-q{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--navy)}
+.faq-chevron{width:32px;height:32px;border-radius:50%;background:rgba(0,112,201,.08);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:.75rem;flex-shrink:0;transition:transform .3s,background .3s}
+.faq-card.open .faq-chevron{transform:rotate(180deg);background:var(--blue);color:#fff}
+.faq-body-wrap{display:none;padding:0 24px 22px;font-size:.92rem;color:var(--slate);line-height:1.75}
+.faq-card.open .faq-body-wrap{display:block}
+
+/* ── OPEN BANNER ─────────────────────────────────────── */
+.open-banner{background:linear-gradient(135deg,var(--teal),#0aa87a);padding:28px 0;text-align:center;position:relative;overflow:hidden}
+.open-banner::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);background-size:28px 28px}
+.open-banner-inner{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px}
+.open-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:50px;padding:8px 22px;color:#fff;font-weight:700;font-size:1rem}
+.open-dot{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.5s infinite}
+
+/* ── CTA ─────────────────────────────────────────────── */
+.cta-sec{padding:100px 0;background:var(--cloud);position:relative;overflow:hidden}
+.cta-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(0,112,201,.08) 1px,transparent 0);background-size:32px 32px}
+.cta-card{background:#fff;border-radius:var(--r-xl);padding:64px 56px;box-shadow:var(--sh-lg);position:relative;z-index:1;overflow:hidden}
+.cta-title{font-size:clamp(1.9rem,3vw,3rem);color:var(--navy)}
+.cta-body-text{font-size:1rem;color:var(--slate);max-width:480px;line-height:1.75;margin:16px 0 32px}
+.cta-contact-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.cta-pill{display:inline-flex;align-items:center;gap:10px;background:var(--cloud);border:1.5px solid rgba(0,112,201,.12);border-radius:50px;padding:10px 22px;font-weight:600;font-size:.9rem;color:var(--navy);transition:.3s}
+.cta-pill:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.cta-pill i{color:var(--blue)}
+.cta-img-wrap{width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--sh-md)}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{background:var(--ink);padding:70px 0 0;color:rgba(255,255,255,.55)}
+.ft-logo-name{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff}
+.ft-desc{font-size:.88rem;line-height:1.8;margin-top:12px;max-width:300px}
+.ft-head{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:18px;display:block}
+.ft-link{display:block;font-size:.88rem;color:rgba(255,255,255,.55);padding:5px 0;transition:.25s}
+.ft-link:hover{color:var(--cyan)}
+.ft-ci{display:flex;align-items:flex-start;gap:12px;font-size:.87rem;margin-bottom:14px}
+.ft-ci i{color:var(--teal);margin-top:3px;flex-shrink:0;width:14px}
+.ft-divider{border-color:rgba(255,255,255,.07);margin:50px 0 0}
+.ft-bottom{padding:18px 0;background:rgba(0,0,0,.25)}
+.ft-bottom p{font-size:.8rem;color:rgba(255,255,255,.3);margin:0}
+.social-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.9rem;transition:.25s}
+.social-btn:hover{background:var(--blue);color:#fff}
+
+/* ── FLOATING ────────────────────────────────────────── */
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.45);z-index:999;transition:transform .3s;animation:pulseG 2.5s ease infinite}
+.wa-float:hover{transform:scale(1.12);color:#fff}
+.call-float{position:fixed;bottom:96px;right:28px;width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:0 4px 18px rgba(0,112,201,.4);z-index:999;transition:transform .3s}
+.call-float:hover{transform:scale(1.12);color:#fff}
+@keyframes pulseG{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}50%{box-shadow:0 4px 32px rgba(37,211,102,.7)}}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:991px){
+  .bento-grid{grid-template-columns:repeat(2,1fr)}
+  .bento-card.wide{grid-column:span 1}
+  .hbc-1,.hbc-2,.hbc-3{display:none}
+  .hero-img-main{height:360px}
+}
+@media(max-width:576px){
+  .bento-grid{grid-template-columns:1fr}
+  .cta-card{padding:40px 28px}
+  .hero-img-main{height:260px}
+  .hero-right{padding-top:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar navbar-expand-lg" id="nav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="nav-logo-mark"><i class="fa-solid fa-hospital-user"></i></div>
+      <div>
+        <div class="nav-brand-name">SRHC</div>
+        <div class="nav-brand-sub">Shri Ramdev Healthcare</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navC">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navC">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link nav-link-item" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-item" href="#specialties">Specialties</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-item" href="#charges">Charges</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-item" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link nav-book" href="tel:+918591371535">
+            <i class="fa-solid fa-calendar-check me-1"></i> Book Appointment
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-glow hero-glow-3"></div>
+
+  <!-- Animated ECG line at bottom -->
+  <div class="ecg-wrap">
+    <svg viewBox="0 0 1400 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="90">
+      <polyline class="ecg-path" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+        points="0,55 80,55 110,55 125,20 140,80 155,10 170,68 185,55 260,55 290,55 305,20 320,80 335,10 350,68 365,55 440,55 470,55 485,20 500,80 515,10 530,68 545,55 620,55 650,55 665,20 680,80 695,10 710,68 725,55 800,55 830,55 845,20 860,80 875,10 890,68 905,55 980,55 1010,55 1025,20 1040,80 1055,10 1070,68 1085,55 1160,55 1190,55 1205,20 1220,80 1235,10 1250,68 1265,55 1400,55"/>
+    </svg>
+  </div>
+
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-left">
+        <div class="hero-eyebrow"><span class="pulse"></span> Borivali West · Mumbai</div>
+        <h1 class="hero-title">
+          Compassionate,<br>
+          <em>Reliable</em> &amp;<br>
+          <span class="amber-t">Complete Care</span><br>
+          for Your Family
+        </h1>
+        <p class="hero-body">At Shri Ramdev Healthcare Centre, expert medical care is now just a tap away. Fast, affordable, and compassionate treatment — 24 / 7.</p>
+        <div class="hero-actions">
+          <a href="tel:+918591371535" class="btn-primary-med"><i class="fa-solid fa-calendar-check me-2"></i>Book Appointment</a>
+          <a href="https://wa.me/918591371535" target="_blank" class="hero-wa-btn"><i class="fa-brands fa-whatsapp"></i>WhatsApp Us</a>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat"><div class="n">15+</div><div class="l">Specialities</div></div>
+          <div class="hero-stat"><div class="n">24/7</div><div class="l">Available</div></div>
+          <div class="hero-stat"><div class="n">1000+</div><div class="l">Patients</div></div>
+          <div class="hero-stat"><div class="n">15%</div><div class="l">Pharma Off</div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 hero-right">
+        <img class="hero-img-main"
+          src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&q=80"
+          alt="Modern clinic" loading="eager"/>
+        <div class="hero-badge-card hbc-1">
+          <div class="hbc-icon" style="background:rgba(0,180,216,.2);color:var(--cyan)"><i class="fa-solid fa-stethoscope"></i></div>
+          <div><div class="hbc-t">Expert Doctors</div><div class="hbc-s">Multispeciality team</div></div>
+        </div>
+        <div class="hero-badge-card hbc-2">
+          <div class="hbc-icon" style="background:rgba(12,191,148,.2);color:var(--teal)"><i class="fa-solid fa-pills"></i></div>
+          <div><div class="hbc-t">In-house Pharmacy</div><div class="hbc-s">15% off medicines</div></div>
+        </div>
+        <div class="hero-badge-card hbc-3">
+          <div class="hbc-icon" style="background:rgba(245,166,35,.2);color:var(--amber)"><i class="fa-solid fa-house-medical"></i></div>
+          <div><div class="hbc-t">Home Visits</div><div class="hbc-s">Doctor & nursing care</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TRUST STRIP ══════════ -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Lupin Diagnostics Partner</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Certified Multispeciality Clinic</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Home Blood Collection</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>24 / 7 Medical Support</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>In-House Pharmacy · 15% Off</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>ECG · X-Ray · Endoscopy On-Site</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Near HCG Hospital, IC Colony</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Lupin Diagnostics Partner</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Certified Multispeciality Clinic</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Home Blood Collection</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>24 / 7 Medical Support</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>In-House Pharmacy · 15% Off</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>ECG · X-Ray · Endoscopy On-Site</span>
+    <span class="trust-item"><i class="fa-solid fa-circle-check"></i>Near HCG Hospital, IC Colony</span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT / INTRO CARDS ══════════ -->
+<section id="about" class="intro-sec">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">A Clinic Built Around <em style="font-style:italic;color:var(--teal)">You</em></h2>
+      <p class="lede mx-auto mt-3">SRHC brings every specialist under one modern roof — so your family never has to go far for great care.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal d1">
+        <div class="feat-card">
+          <img class="feat-card-img"
+            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=80"
+            alt="Clinic reception"/>
+          <div class="feat-card-body">
+            <span class="feat-tag">About Us</span>
+            <h3 class="feat-card-title">Welcome to SRHC — Borivali West</h3>
+            <p class="feat-card-p">A trusted multispeciality polyclinic delivering quality, affordable care for every member of your family.</p>
+            <a href="#faq" class="feat-link">Learn more <i class="fa-solid fa-arrow-right arrow"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d2">
+        <div class="feat-card">
+          <img class="feat-card-img"
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80"
+            alt="Medical team"/>
+          <div class="feat-card-body">
+            <span class="feat-tag">Specialties</span>
+            <h3 class="feat-card-title">15+ Specialities Under One Roof</h3>
+            <p class="feat-card-p">From general physicians to neurologists, a diverse panel of qualified doctors ready for you every single day.</p>
+            <a href="#specialties" class="feat-link">Explore specialties <i class="fa-solid fa-arrow-right arrow"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d3">
+        <div class="feat-card">
+          <img class="feat-card-img"
+            src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=700&q=80"
+            alt="Diagnostics lab"/>
+          <div class="feat-card-body">
+            <span class="feat-tag">Key Services</span>
+            <h3 class="feat-card-title">Diagnostics, Pharmacy & Home Care</h3>
+            <p class="feat-card-p">Lupin diagnostics, an in-house pharmacy (15% off), and home visits by qualified doctors at your doorstep.</p>
+            <a href="#charges" class="feat-link">View all services <i class="fa-solid fa-arrow-right arrow"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SPECIALTIES BENTO ══════════ -->
+<section id="specialties" class="spec-sec">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7 reveal">
+        <span class="section-label">Our Expertise</span>
+        <h2 class="section-title">Your Trusted Multispeciality<br>Healthcare Partner</h2>
+      </div>
+      <div class="col-lg-5 reveal d1">
+        <p class="lede ms-lg-auto">Experienced specialists dedicated to the highest quality of care — accessible, affordable, and compassionate.</p>
+      </div>
+    </div>
+    <div class="bento-grid reveal">
+
+      <!-- Wide image card -->
+      <div class="bento-card wide" style="min-height:260px">
+        <img class="bento-img-cover"
+          src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=900&q=80"
+          alt="General family care"/>
+        <div class="bento-overlay"></div>
+        <div class="bento-over">
+          <div class="chip green mb-2"><i class="fa-solid fa-stethoscope me-1"></i> General &amp; Family Care</div>
+          <div class="bento-over-title">Comprehensive check-ups &amp; primary care for all ages</div>
+          <div class="bento-over-desc">Keeping your whole family healthy with trusted primary healthcare.</div>
+        </div>
+      </div>
+
+      <!-- Specialist Medicine -->
+      <div class="bento-card">
+        <div class="bento-inner">
+          <div>
+            <div class="spec-icon" style="background:rgba(0,112,201,.1);color:var(--blue)"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="bento-title">Specialist Medicine</div>
+            <div class="bento-desc">Heart, kidney, diabetes &amp; neurological expert diagnosis and treatment.</div>
+          </div>
+          <span class="bento-pill">Cardiology · Nephrology · Neurology</span>
+        </div>
+      </div>
+
+      <!-- Surgery — tall image -->
+      <div class="bento-card tall" style="min-height:440px">
+        <img class="bento-img-cover"
+          src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=600&q=80"
+          alt="Surgery"/>
+        <div class="bento-overlay"></div>
+        <div class="bento-over">
+          <div class="chip amber mb-2"><i class="fa-solid fa-bone me-1"></i> Surgery &amp; Orthopaedics</div>
+          <div class="bento-over-title">Advanced surgical &amp; orthopaedic care</div>
+          <div class="bento-over-desc">Precision treatments for bones, joints and spine-related issues.</div>
+        </div>
+      </div>
+
+      <!-- Mental Health -->
+      <div class="bento-card">
+        <div class="bento-inner">
+          <div>
+            <div class="spec-icon" style="background:rgba(245,166,35,.1);color:var(--amber)"><i class="fa-solid fa-brain"></i></div>
+            <div class="bento-title">Mental Health &amp; Wellness</div>
+            <div class="bento-desc">Counselling &amp; psychiatric care for emotional &amp; psychological well-being.</div>
+          </div>
+          <span class="bento-pill" style="background:rgba(245,166,35,.1);color:var(--amber)">Psychology · Psychiatry</span>
+        </div>
+      </div>
+
+      <!-- Women's Wellness image -->
+      <div class="bento-card" style="min-height:220px">
+        <img class="bento-img-cover"
+          src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=700&q=80"
+          alt="Women health"/>
+        <div class="bento-overlay"></div>
+        <div class="bento-over">
+          <div class="chip mb-2"><i class="fa-solid fa-venus me-1"></i> Women's Wellness</div>
+          <div class="bento-over-title">Gynaecology, maternity &amp; reproductive health</div>
+        </div>
+      </div>
+
+      <!-- Therapies -->
+      <div class="bento-card">
+        <div class="bento-inner">
+          <div>
+            <div class="spec-icon" style="background:rgba(12,191,148,.1);color:var(--teal)"><i class="fa-solid fa-dumbbell"></i></div>
+            <div class="bento-title">Therapies &amp; Lifestyle</div>
+            <div class="bento-desc">Physiotherapy, nutrition guidance &amp; cosmetic wellness for a better life.</div>
+          </div>
+          <span class="bento-pill" style="background:rgba(12,191,148,.1);color:var(--teal)">Physio · Diet · Cosmetology</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section class="why-sec">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Why SRHC</span>
+      <h2 class="section-title">Why Choose Shri Ramdev<br>Healthcare Centre?</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal d1">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <div class="why-icon" style="background:linear-gradient(135deg,var(--blue),var(--cyan))"><i class="fa-solid fa-user-doctor"></i></div>
+          <h4 class="why-title">Multispeciality Doctors</h4>
+          <p class="why-desc">General Physician, Diabetologist, Neurologist, Psychologist &amp; more — all under one roof, one appointment.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d2">
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <div class="why-icon" style="background:linear-gradient(135deg,var(--teal),#0aa87a)"><i class="fa-solid fa-microscope"></i></div>
+          <h4 class="why-title">Advanced Diagnostics</h4>
+          <p class="why-desc">ECG, minor procedures &amp; complete diagnostics in partnership with Lupin Diagnostics — fast results, precise care.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d3">
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <div class="why-icon" style="background:linear-gradient(135deg,var(--amber),#e09210)"><i class="fa-solid fa-house-medical"></i></div>
+          <h4 class="why-title">Home Care Services</h4>
+          <p class="why-desc">Home blood collection, qualified doctor visits &amp; nursing care including BP monitoring, injections &amp; ECG.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d4">
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <div class="why-icon" style="background:linear-gradient(135deg,var(--rose),#e03055)"><i class="fa-solid fa-pills"></i></div>
+          <h4 class="why-title">15% Off Pharmacy</h4>
+          <p class="why-desc">Save on all branded medicines at our in-house pharmacy — exclusive savings every visit, no membership needed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ OPEN 24/7 BANNER ══════════ -->
+<div class="open-banner">
+  <div class="open-banner-inner">
+    <div class="open-badge"><span class="open-dot"></span> We Are Open 24 Hours · 7 Days a Week</div>
+    <a href="tel:+918591371535" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);border-radius:50px;color:#fff;padding:10px 24px;font-weight:600;font-size:.95rem;transition:.3s">
+      <i class="fa-solid fa-phone"></i>+91 8591371535
+    </a>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES & CHARGES ══════════ -->
+<section id="charges" class="charges-sec">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Transparent Pricing</span>
+      <h2 class="section-title">Our Services &amp; Charges</h2>
+      <p class="lede mx-auto mt-3" style="color:rgba(255,255,255,.5)">No hidden fees. Honest, affordable pricing so you always know what to expect.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3 reveal d1">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="price-name">ECG</div><div class="price-amount"><sup>₹</sup>500</div><div class="price-note">Home Visit ECG — ₹1,000</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d2">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-lungs"></i></div><div class="price-name">Nebulisation</div><div class="price-amount"><sup>₹</sup>200</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d3">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-house-medical"></i></div><div class="price-name">Home Visit</div><div class="price-amount"><sup>₹</sup>500<span style="font-size:1rem;color:rgba(255,255,255,.35)">–1500</span></div><div class="price-note">Doctor+Nurse ₹1,500 · Nurse ₹500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d4">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-syringe"></i></div><div class="price-name">IV Fluid Day Care</div><div class="price-amount"><sup>₹</sup>1,000</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d1">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-bandage"></i></div><div class="price-name">Dressing</div><div class="price-amount"><sup>₹</sup>500<span style="font-size:1rem;color:rgba(255,255,255,.35)">–1500</span></div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d2">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-apple-whole"></i></div><div class="price-name">Diet Chart</div><div class="price-amount"><sup>₹</sup>1,500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d3">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-gauge-high"></i></div><div class="price-name">BP Check</div><div class="price-amount"><sup>₹</sup>50</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d4">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-droplet"></i></div><div class="price-name">RBS (Blood Sugar)</div><div class="price-amount"><sup>₹</sup>100</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d1">
+        <div class="price-card"><div class="price-icon" style="color:var(--teal);background:rgba(12,191,148,.15)"><i class="fa-solid fa-syringe"></i></div><div class="price-name">IM Injection</div><div class="price-amount"><sup>₹</sup>100</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d2">
+        <div class="price-card"><div class="price-icon" style="color:var(--amber);background:rgba(245,166,35,.15)"><i class="fa-solid fa-scissors"></i></div><div class="price-name">Suturing</div><div class="price-amount"><sup>₹</sup>2,500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d3">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-weight-scale"></i></div><div class="price-name">Body Composition</div><div class="price-amount"><sup>₹</sup>300</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d4">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-vial"></i></div><div class="price-name">IV Injection</div><div class="price-amount"><sup>₹</sup>500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d1">
+        <div class="price-card"><div class="price-icon" style="color:var(--rose);background:rgba(255,79,109,.15)"><i class="fa-solid fa-brain"></i></div><div class="price-name">EEG (Brain)</div><div class="price-amount"><sup>₹</sup>4,500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d2">
+        <div class="price-card"><div class="price-icon"><i class="fa-solid fa-wave-square"></i></div><div class="price-name">Nerve Conduction Study</div><div class="price-amount"><sup>₹</sup>4,500</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d3">
+        <div class="price-card"><div class="price-icon" style="color:var(--teal);background:rgba(12,191,148,.15)"><i class="fa-solid fa-x-ray"></i></div><div class="price-name">X-Ray (Clinic)</div><div class="price-amount"><sup>₹</sup>600<span style="font-size:.8rem;color:rgba(255,255,255,.35)">/view</span></div><div class="price-note">Home Visit X-Ray — ₹1,500/view</div></div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 reveal d4">
+        <div class="price-card"><div class="price-icon" style="color:var(--amber);background:rgba(245,166,35,.15)"><i class="fa-solid fa-circle-nodes"></i></div><div class="price-name">Endoscopy (Diagnostic)</div><div class="price-amount"><sup>₹</sup>7,000</div><div class="price-note">With Biopsy — ₹9,000</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section id="faq" class="faq-sec">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <img class="faq-img"
+          src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=800&q=80"
+          alt="Doctor consulting patient"/>
+      </div>
+      <div class="col-lg-7 reveal d2">
+        <span class="section-label">Your Questions Answered</span>
+        <h2 class="section-title mb-2">Your Health,<br>Our Priority</h2>
+        <p class="lede mt-2 mb-4">Everything you need to know about our services and how we can help.</p>
+
+        <div class="faq-card open">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Do you provide home visits?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">Yes. We provide home visits by qualified General Physicians for patients who are unable to travel. Book via call or WhatsApp — the doctor visits at your convenience.</div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Do you accept walk-in patients?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">Yes, walk-ins are welcome. We recommend booking in advance to avoid waiting and ensure a faster consultation with your preferred specialist.</div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Do you provide emergency care?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">We offer basic and urgent medical support including first aid, ECG, minor procedures, and immediate doctor attention. For major emergencies we guide patients to the nearest hospital.</div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Can I get blood tests done at the clinic?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">Absolutely. We offer comprehensive diagnostics in partnership with Lupin Diagnostics — routine tests, specialised profiles, and customised health packages all available on-site.</div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">What are your clinic timings?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">We are open <strong>24 hours a day, 7 days a week</strong> — because health doesn't keep office hours. Our team is always available for consultations, emergencies, and home visits.</div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Is there a pharmacy at the clinic?</span>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-body-wrap">Yes! Our in-house pharmacy stocks a wide range of branded medicines and gives all SRHC patients a flat <strong>15% discount</strong> — no membership required.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-sec">
+  <div class="cta-pattern"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="cta-card reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="chip mb-3"><i class="fa-solid fa-calendar-check me-1"></i> Book Today</div>
+          <h2 class="cta-title">Ready for Better Healthcare?</h2>
+          <p class="cta-body-text">Book an appointment and let our expert medical team take exceptional care of you and your family — 24 / 7, always here for you.</p>
+          <div class="cta-contact-row">
+            <a href="tel:+918591371535" class="btn-primary-med"><i class="fa-solid fa-phone me-2"></i>Call Now</a>
+            <a href="https://wa.me/918591371535" target="_blank" class="cta-pill"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+            <a href="mailto:srhc.0001@gmail.com" class="cta-pill"><i class="fa-solid fa-envelope"></i> Email Us</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block">
+          <img class="cta-img-wrap"
+            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80"
+            alt="Doctor ready to help"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="nav-logo-mark" style="width:46px;height:46px;font-size:1.15rem"><i class="fa-solid fa-hospital-user"></i></div>
+          <div>
+            <div class="ft-logo-name">SRHC</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.3);letter-spacing:.08em;text-transform:uppercase">Shri Ramdev Healthcare Centre</div>
+          </div>
+        </div>
+        <p class="ft-desc">A trusted multispeciality polyclinic in Borivali West delivering complete medical care for your family under one modern roof.</p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="https://wa.me/918591371535" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="mailto:srhc.0001@gmail.com" class="social-btn"><i class="fa-solid fa-envelope"></i></a>
+          <a href="tel:+918591371535" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <span class="ft-head">Navigation</span>
+        <a href="#about" class="ft-link">About Us</a>
+        <a href="#specialties" class="ft-link">Specialties</a>
+        <a href="#charges" class="ft-link">Charges</a>
+        <a href="#faq" class="ft-link">FAQ</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <span class="ft-head">Services</span>
+        <a href="#charges" class="ft-link">Consultations</a>
+        <a href="#charges" class="ft-link">Lupin Diagnostics</a>
+        <a href="#charges" class="ft-link">Home Visits</a>
+        <a href="#charges" class="ft-link">Home Nursing</a>
+        <a href="#charges" class="ft-link">Pharmacy 15% Off</a>
+        <a href="#charges" class="ft-link">24/7 Support</a>
+      </div>
+      <div class="col-lg-4">
+        <span class="ft-head">Contact Us</span>
+        <div class="ft-ci"><i class="fa-solid fa-location-dot"></i><span>Shop No. 1, Golders Green Bldg No. 1, Holy Cross Road, I.C. Colony (Ext.), Borivali West, Mumbai – 400103<br><em style="font-size:.78rem;opacity:.5">Near HCG Hospital</em></span></div>
+        <div class="ft-ci"><i class="fa-solid fa-phone"></i><a href="tel:+918591371535" class="ft-link p-0">+91 8591371535</a></div>
+        <div class="ft-ci"><i class="fa-solid fa-envelope"></i><a href="mailto:srhc.0001@gmail.com" class="ft-link p-0">srhc.0001@gmail.com</a></div>
+        <div class="ft-ci"><i class="fa-solid fa-clock"></i><span style="color:var(--teal);font-weight:700">Open 24/7 — Always Here</span></div>
+      </div>
+    </div>
+    <hr class="ft-divider">
+  </div>
+  <div class="ft-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p>© 2025 Shri Ramdev Healthcare Centre. All Rights Reserved.</p>
+      <p>Crafted with <i class="fa-solid fa-heart" style="color:var(--rose)"></i> for better healthcare</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/918591371535" target="_blank" class="wa-float" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="tel:+918591371535" class="call-float" title="Call Us"><i class="fa-solid fa-phone"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+// Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FAQ
+function toggleFaq(btn) {
+  const card = btn.closest('.faq-card');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.faq-card.open').forEach(c => c.classList.remove('open'));
+  if(!isOpen) card.classList.add('open');
+}
+</script>
+</body>
+</html>
